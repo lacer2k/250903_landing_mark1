@@ -1,4 +1,3 @@
-
 // This is a placeholder for the actual Supabase client library.
 // In a real project, you would install it: `npm install @supabase/supabase-js`
 // For this environment, we mock the client if credentials aren't present.
@@ -6,7 +5,9 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { RegistrationData } from '../types';
 
-// IMPORTANT: Assume SUPABASE_URL and SUPABASE_KEY are set in the environment variables.
+// --- Production-Ready Credential Approach ---
+// This setup exclusively uses environment variables for security.
+// You must set these variables in your deployment environment.
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseAnonKey = process.env.SUPABASE_KEY;
 
@@ -16,20 +17,17 @@ if (supabaseUrl && supabaseAnonKey) {
   try {
     supabase = createClient(supabaseUrl, supabaseAnonKey);
   } catch(e) {
-    console.error("Could not initialize Supabase client. Are you sure the library is available?", e);
+    console.error("Could not initialize Supabase client.", e);
   }
 } else {
-  console.warn("Supabase credentials not found in environment. Form submissions will be mocked.");
+  console.error("Supabase credentials (SUPABASE_URL and SUPABASE_KEY) are not provided via environment variables.");
 }
 
 export const submitRegistration = async (data: RegistrationData): Promise<{ success: boolean; message: string }> => {
   if (!supabase) {
-    // Mock a successful response for UI development if Supabase isn't configured
-    console.log("Mocking Supabase submission:", data);
-    await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
-    // To test error state, you can uncomment the next line
-    // return { success: false, message: 'This is a mocked error.' };
-    return { success: true, message: 'Registration successful! (Mocked)' };
+    const errorMessage = "Supabase client is not initialized. Please check your environment variables.";
+    console.error(errorMessage);
+    return { success: false, message: 'Server configuration error. Could not submit registration.' };
   }
 
   // Assuming you have a table named 'registrations' in Supabase

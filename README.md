@@ -1,75 +1,110 @@
-# Ultra Modern Landing Page
+# Ultra Modern Landing Page ft. Supabase
 
-This project is a visually striking, modern landing page with a sign-up form to capture user information and submit it to Supabase, inspired by the XLANDER design. It's built with React, TypeScript, and Tailwind CSS.
+[![React](https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-blue?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
+[![Supabase](https://img.shields.io/badge/Supabase-green?style=for-the-badge&logo=supabase)](https://supabase.io/)
 
-## Features
+Una landing page moderna e visivamente d'impatto con un modulo di iscrizione per catturare le informazioni degli utenti e inviarle a Supabase, ispirata al design XLANDER.
 
-- **Modern & Responsive Design**: A sleek, dark-themed UI that adapts beautifully to all screen sizes, from mobile to desktop.
-- **Dynamic Background**: A subtle grayscale and blurred background image with a dot pattern overlay for a high-tech feel.
-- **Reusable Components**: The UI is broken down into logical, reusable React components for better maintainability.
-- **Interactive Sign-up Form**: A user-friendly form with client-side validation, loading states, and clear success/error feedback.
-- **Supabase Integration**: Seamlessly captures user registration data and saves it to a Supabase backend. Includes a mock mode for development without requiring Supabase credentials.
+---
 
-## Tech Stack
+## 📖 Indice
+
+- [✨ Funzionalità](#-funzionalità)
+- [🚀 Stack Tecnologico](#-stack-tecnologico)
+- [📂 Struttura del Progetto](#-struttura-del-progetto)
+- [🛠️ Guida all'Installazione](#️-guida-allinstallazione)
+  - [Prerequisiti](#prerequisiti)
+  - [Configurazione di Supabase](#configurazione-di-supabase)
+  - [Variabili d'Ambiente (Obbligatorie)](#variabili-dambiente-obbligatorie)
+- [🏃 Esecuzione del Progetto](#-esecuzione-del-progetto)
+- [🤝 Contribuire](#-contribuire)
+- [📄 Licenza](#-licenza)
+
+---
+
+## ✨ Funzionalità
+
+- **🎨 Design Moderno e Responsivo**: Un'interfaccia utente elegante con tema scuro che si adatta a tutte le dimensioni dello schermo.
+- **🌌 Sfondo Dinamico**: Un'immagine di sfondo sfocata e in scala di grigi con un pattern a punti sovrapposto per un'atmosfera high-tech.
+- **🧩 Componenti Riutilizzabili**: L'interfaccia utente è suddivisa in componenti React logici e riutilizzabili per una migliore manutenibilità.
+- **📝 Modulo di Iscrizione Interattivo**: Un modulo intuitivo con validazione lato client, stati di caricamento e feedback chiari per successo ed errore.
+- **🔒 Integrazione con Supabase**: Cattura i dati di registrazione degli utenti e li salva su un backend Supabase.
+
+## 🚀 Stack Tecnologico
 
 - **Frontend**:
   - [React](https://reactjs.org/)
   - [TypeScript](https://www.typescriptlang.org/)
   - [Tailwind CSS](https://tailwindcss.com/)
 - **Backend**:
-  - [Supabase](https://supabase.io/) (for data storage)
+  - [Supabase](https://supabase.io/) (per l'archiviazione dei dati)
 
-## Project Structure
+## 📂 Struttura del Progetto
 
-The project is organized into the following main directories and files:
+Il progetto è organizzato nelle seguenti directory e file principali:
 
 ```
 .
 ├── components/
-│   ├── Header.tsx       # The top navigation bar
-│   ├── Hero.tsx         # The main hero section with CTA buttons
-│   └── SignUpForm.tsx   # The user registration form
+│   ├── Header.tsx       # La barra di navigazione superiore
+│   ├── Hero.tsx         # La sezione principale "hero" con i pulsanti CTA
+│   └── SignUpForm.tsx   # Il modulo di registrazione utente
 ├── services/
-│   └── supabase.ts      # Logic for communicating with Supabase
-├── App.tsx              # Main application component and layout
-├── index.html           # The main HTML file
-├── index.tsx            # React application entry point
-├── metadata.json        # Project metadata
-└── types.ts             # Shared TypeScript type definitions
+│   └── supabase.ts      # Logica per la comunicazione con Supabase
+├── App.tsx              # Componente principale dell'applicazione e layout
+├── index.html           # Il file HTML principale
+├── index.tsx            # Punto di ingresso dell'applicazione React
+├── metadata.json        # Metadati del progetto
+└── types.ts             # Definizioni dei tipi TypeScript condivise
 ```
 
-## Getting Started
+## 🛠️ Guida all'Installazione
 
-### Prerequisites
+### Prerequisiti
 
-This project is designed to run in a specific development environment where dependencies like React are provided via an `importmap`.
+Questo progetto è progettato per essere eseguito in un ambiente di sviluppo specifico in cui le dipendenze come React sono fornite tramite `importmap`.
 
-### Environment Variables
+### Configurazione di Supabase
 
-To connect the form to your Supabase project, you need to set up the following environment variables:
+Per collegare il modulo al tuo progetto Supabase, segui questi passaggi:
 
-- `SUPABASE_URL`: Your Supabase project URL.
-- `SUPABASE_KEY`: Your Supabase project's `anon` key.
+1.  **Crea un Progetto**: Vai su [Supabase](https://supabase.io/) e crea un nuovo progetto.
+2.  **Crea una Tabella**:
+    - Vai alla sezione "Table Editor".
+    - Crea una nuova tabella chiamata `registrations`.
+    - Aggiungi le seguenti colonne:
+      - `id` (int8, chiave primaria, auto-incrementante)
+      - `created_at` (timestamptz, con un valore predefinito di `now()`)
+      - `full_name` (text)
+      - `email` (text)
+      - `phone_number` (text)
+3.  **Sicurezza (RLS)**: Assicurati che la Row Level Security (RLS) sia disabilitata per la tabella `registrations` o che tu abbia policy appropriate per consentire le inserzioni. Per un semplice modulo di iscrizione pubblico, puoi creare una policy che consenta l'accesso pubblico in `INSERT`.
 
-If these variables are not provided, the application will run in a "mock" mode, simulating form submissions without actually sending data to a backend. This is useful for UI development and testing.
+### Variabili d'Ambiente (Obbligatorie)
 
-### Supabase Setup
+Per far funzionare l'applicazione, devi configurare le seguenti variabili d'ambiente nella tua piattaforma di hosting (es. Vercel, Netlify, GitHub Pages con Actions):
 
-1.  Create a new project on [Supabase](https://supabase.io/).
-2.  Navigate to the "Table Editor" section.
-3.  Create a new table named `registrations`.
-4.  Add the following columns to the table:
-    - `id` (int8, primary key, auto-incrementing)
-    - `created_at` (timestamptz, with a default value of `now()`)
-    - `full_name` (text)
-    - `email` (text)
-    - `phone_number` (text)
-5.  Make sure Row Level Security (RLS) is disabled for the `registrations` table or that you have appropriate policies in place to allow insertions. For a simple public sign-up form, you can create a policy that allows public `INSERT` access.
+- `SUPABASE_URL`: L'URL del tuo progetto Supabase.
+- `SUPABASE_KEY`: La chiave `anon` (pubblica) del tuo progetto Supabase.
 
-## How It Works
+Il codice in `services/supabase.ts` è configurato per utilizzare queste variabili. Senza di esse, l'applicazione non si connetterà al database.
 
-- The `App.tsx` component sets up the main layout, including the background image and pattern overlay.
-- `Header.tsx` displays the brand logo and navigation links.
-- `Hero.tsx` contains the main marketing copy and calls to action, and it includes the `SignUpForm`.
-- `SignUpForm.tsx` manages the form's state (input values, submission status). When the user submits the form, it calls the `submitRegistration` function from `services/supabase.ts`.
-- `services/supabase.ts` checks for Supabase credentials. If they exist, it attempts to insert the data into the `registrations` table. If not, it simulates a successful API call after a short delay.
+## 🏃 Esecuzione del Progetto
+
+L'applicazione è configurata per essere eseguita in un ambiente di sviluppo basato sul web che supporta `importmap` per la gestione delle dipendenze. Apri semplicemente il file `index.html` nell'ambiente previsto per avviare l'applicazione.
+
+## 🤝 Contribuire
+
+I contributi sono sempre i benvenuti! Se desideri contribuire, per favore apri una issue o una pull request.
+
+1.  Forka il progetto.
+2.  Crea un nuovo branch (`git checkout -b feature/AmazingFeature`).
+3.  Effettua il commit delle tue modifiche (`git commit -m 'Add some AmazingFeature'`).
+4.  Pusha sul branch (`git push origin feature/AmazingFeature`).
+5.  Apri una Pull Request.
+
+## 📄 Licenza
+
+Distribuito sotto la licenza MIT. Vedi `LICENSE` per maggiori informazioni.
